@@ -38,14 +38,27 @@ class AuthController extends Controller {
             "password" => "required",
         ]);
 
+        
         $user = User::where("email",$request->email)->first();
 
-        if(!$user || Hash::check($request->password,$user->password)){
+        if(!$user || !Hash::check($request->password,$user->password)){
             return back()->withErrors(["email"=>"invalid credentials"])->withInput();
         }
 
         return redirect('/dashboard')
-            ->withCookie(cookie("user_id",$user->id,60))
-            ->withCookie(cookie("name",$user->name,60));
+            // ->withCookie(cookie("user_id",$user->id,60))
+            // ->withCookie(cookie("user_name",$user->name,60))
+
+            ->withCookie("user_id",$user->id,60)
+            ->withCookie("user_name",$user->name,60); //short solution
+    }
+
+    public function logout(){
+        return redirect('/login-page')
+        // ->withCookie(cookie()->forget("user_id"))
+        // ->withCookie(cookie()->forget("user_name"));
+
+        ->withoutCookie("user_id")
+        ->withoutCookie("user_name"); //short solution
     }
 }

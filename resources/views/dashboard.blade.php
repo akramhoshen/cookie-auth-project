@@ -9,7 +9,7 @@
 </head>
 <body>
   <div class="container mt-5">
-    <h1>Welcome, Saiful</h1>
+    <h1>Welcome, {{$name}}</h1>
 
     <form method="POST" action="/logout">
       @csrf

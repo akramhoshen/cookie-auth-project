@@ -17,4 +17,5 @@ Route::post('/login',[AuthController::class,'login']);
 
 Route::middleware('cookie-check')->group(function(){
     Route::get('/dashboard',[DashboardController::class,'dashboard']);
+    Route::post('/logout',[AuthController::class,'logout']);
 });
