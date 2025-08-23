@@ -11,8 +11,40 @@
   <div class="container mt-5">
     <h1 class="mb-4">Login</h1>
 
+    {{-- @if ($errors->any())
+      <div class="alert alert-danger">
+        <ul>
+          @foreach ($errors->all() as $item)
+              <li>{{$item}}</li>
+          @endforeach
+        </ul>
+      </div>
+    @endif --}}
 
-    <form method="POST" action="/login" class="w-50">
+    @error('email')
+    <div class="alert alert-danger">{{ $message }}</div>
+    @enderror
+
+    @php
+      $message = session('success') ?? session('error');
+      $alertType = session('success') ? 'success' : 'danger';
+    @endphp
+
+    @if($message)
+        <div class="alert alert-{{ $alertType }}">
+            {{ $message }}
+        </div>
+    @endif
+
+    {{-- @if (session('success',))
+      <div class="alert alert-success">{{ session('success') }}</div>
+    @endif
+
+    @if (session('error',))
+      <div class="alert alert-success">{{ session('error') }}</div>
+    @endif --}}
+
+    <form method="POST" action="{{ route('login') }}" class="w-50">
       @csrf
       <div class="mb-3">
         <label for="email" class="form-label">Email address</label>
@@ -25,7 +57,7 @@
       <button type="submit" class="btn btn-primary">Login</button>
     </form>
 
-    <p class="mt-3">Don't have an account? <a href="/register-page">Register here</a></p>
+    <p class="mt-3">Don't have an account? <a href="{{ url('/register-page') }}">Register here</a></p>
   </div>
 
   <!-- Bootstrap JS Bundle CDN -->

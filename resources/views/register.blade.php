@@ -14,19 +14,14 @@
     @if ($errors->any())
       <div class="alert alert-danger">
         <ul>
-          @foreach ( $errors->all() as $item)
-              <li>{{ $item }}</li>
+          @foreach ($errors->all() as $item)
+              <li>{{$item}}</li>
           @endforeach
-          
         </ul>
       </div>
     @endif
 
-    @if (session('success'))
-      <div class="alert alert-success">{{ session('success') }}</div>
-    @endif
-
-    <form method="POST" action="/register" class="w-50">
+    <form method="POST" action="{{ route('register') }}" class="w-50">
         @csrf
       <div class="mb-3">
         <label for="name" class="form-label">Name</label>
@@ -47,7 +42,7 @@
       <button type="submit" class="btn btn-primary">Register</button>
     </form>
 
-    <p class="mt-3">Already have an account? <a href="/login-page">Login here</a></p>
+    <p class="mt-3">Already have an account? <a href="{{ url('/login-page') }}">Login here</a></p>
   </div>
 
   <!-- Bootstrap JS Bundle CDN -->

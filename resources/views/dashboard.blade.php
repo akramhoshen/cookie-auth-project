@@ -11,7 +11,7 @@
   <div class="container mt-5">
     <h1>Welcome, {{$name}}</h1>
 
-    <form method="POST" action="/logout">
+    <form method="POST" action="{{route('logout')}}">
       @csrf
       <button type="submit" class="btn btn-danger mt-3">Logout</button>
     </form>
